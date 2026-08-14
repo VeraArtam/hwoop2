@@ -10,20 +10,21 @@ public class Radio {
     private int maxVolume = 100;
     private int currentVolume = minVolume;
 
-    public Radio(int quantityStations){
-        currentStation = minStation + quantityStations;
-    }
-
-    public Radio(){
-        this.quantityStations = quantityStations;
-    }
     public int getCurrentStation() {
-
         return currentStation;
     }
 
     public int getMaxStation() {
-        return maxStation = minStation + quantityStations;
+        return maxStation;
+    }
+
+    public Radio(int quantityStations){
+        this.quantityStations = quantityStations;
+        maxStation = minStation + quantityStations - 1;
+    }
+
+    public Radio(){
+        this(10);
     }
 
     public void setCurrentStation(int newStation) {

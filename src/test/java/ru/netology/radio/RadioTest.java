@@ -8,13 +8,23 @@ public class RadioTest {
 
     @Test
     public void testQuantityStationDefault() {
-        Assertions.assertEquals(10, radio.getMaxStation());
+        Assertions.assertEquals(9, radio.getMaxStation());
     }
+
     @Test
     public void testQuantityStation() {
         Radio radio = new Radio(5);
 
-        Assertions.assertEquals(5, radio.getCurrentStation());
+        Assertions.assertEquals(4, radio.getMaxStation());
+    }
+
+    @Test
+    public void testQuantityStation20() {
+        Radio radio = new Radio(20);
+        radio.setCurrentStation(15);
+
+        Assertions.assertEquals(15, radio.getCurrentStation());
+        Assertions.assertEquals(19, radio.getMaxStation());
     }
 
     @Test
